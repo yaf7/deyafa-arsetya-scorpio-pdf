@@ -318,6 +318,7 @@ export const PDF_TOOLS: PdfTool[] = [
       'Kenali teks pada PDF hasil pindaian agar setiap kata dapat dicari dan disalin dengan mudah.',
     accent: 'lime',
     workflowSteps: ['Unggah Hasil Scan', 'Pilih Bahasa Teks', 'Unduh PDF Terindeks'],
+    isLive: true,
   },
 
   // EDIT PDF
