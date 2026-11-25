@@ -331,6 +331,7 @@ export const PDF_TOOLS: PdfTool[] = [
       'Perbaiki posisi halaman yang terbalik atau miring secara satuan maupun seluruh dokumen.',
     accent: 'plum',
     workflowSteps: ['Unggah PDF', 'Putar Halaman', 'Simpan Orientasi'],
+    isLive: true,
   },
   {
     id: 'add-page-numbers',

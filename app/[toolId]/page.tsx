@@ -39,7 +39,8 @@ export function generateStaticParams() {
       tool.id !== 'organize-pdf' &&
       tool.id !== 'scan-to-pdf' &&
       tool.id !== 'repair-pdf' &&
-      tool.id !== 'ocr-pdf'
+      tool.id !== 'ocr-pdf' &&
+      tool.id !== 'rotate-pdf'
   ).map((tool) => ({
     toolId: tool.id,
   }));
