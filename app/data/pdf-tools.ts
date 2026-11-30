@@ -342,6 +342,7 @@ export const PDF_TOOLS: PdfTool[] = [
       'Sisipkan penomoran halaman yang rapi dengan posisi, jenis huruf, dan nomor awal kustom.',
     accent: 'plum',
     workflowSteps: ['Unggah PDF', 'Atur Gaya Nomor', 'Unduh PDF Bernomor'],
+    isLive: true,
   },
   {
     id: 'add-watermark',
