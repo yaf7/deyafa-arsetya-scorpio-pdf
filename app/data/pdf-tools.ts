@@ -353,6 +353,7 @@ export const PDF_TOOLS: PdfTool[] = [
       'Bubuhkan tanda air teks atau logo dengan pengaturan transparansi, sudut, dan posisi presisi.',
     accent: 'plum',
     workflowSteps: ['Unggah PDF', 'Rancang Watermark', 'Terapkan & Simpan'],
+    isLive: true,
   },
   {
     id: 'crop-pdf',
