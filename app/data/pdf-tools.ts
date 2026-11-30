@@ -364,6 +364,7 @@ export const PDF_TOOLS: PdfTool[] = [
       'Pangkas margin berlebih atau fokus pada area halaman tertentu secara seragam di tiap halaman.',
     accent: 'plum',
     workflowSteps: ['Unggah PDF', 'Atur Bingkai Potong', 'Simpan PDF Terpotong'],
+    isLive: true,
   },
   {
     id: 'edit-pdf',
