@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import {
   ChangeEvent,
+  CSSProperties,
   DragEvent,
   useCallback,
   useEffect,
@@ -374,31 +375,37 @@ export function AddPageNumbersWorkspace() {
   };
 
   // Resolusi CSS untuk font live preview
-  const previewFontFamilyClass =
+  const previewFontFamilyCss =
     fontFamily === 'TimesRoman'
-      ? 'font-serif'
+      ? '"Times New Roman", Georgia, serif'
       : fontFamily === 'Courier'
-      ? 'font-mono'
-      : 'font-sans';
+      ? '"Courier New", Courier, monospace'
+      : 'Helvetica, Arial, sans-serif';
 
   const previewFontWeightClass = fontStyle === 'bold' ? 'font-bold' : 'font-normal';
   const previewFontStyleClass = fontStyle === 'italic' ? 'italic' : 'not-italic';
 
-  // Resolusi posisi CSS live overlay pada pratinjau halaman
-  const getOverlayPositionClasses = (pos: PageNumberPosition) => {
+  // Resolusi posisi & margin CSS dinamis untuk live overlay pratinjau halaman
+  const activeDocPage = inspectData?.pages[activePreviewPage - 1];
+  const previewMarginPx = Math.max(4, Math.round(marginPt * 0.55));
+  const previewFontSizePx = activeDocPage
+    ? Math.max(7, Math.round(fontSize * (Math.min(500, activeDocPage.height) / Math.max(activeDocPage.height, 1)) * 1.15))
+    : fontSize;
+
+  const getOverlayPositionStyle = (pos: PageNumberPosition): CSSProperties => {
     switch (pos) {
       case 'top-left':
-        return 'top-4 left-4';
+        return { top: `${previewMarginPx}px`, left: `${previewMarginPx}px` };
       case 'top-center':
-        return 'top-4 left-1/2 -translate-x-1/2';
+        return { top: `${previewMarginPx}px`, left: '50%', transform: 'translateX(-50%)' };
       case 'top-right':
-        return 'top-4 right-4';
+        return { top: `${previewMarginPx}px`, right: `${previewMarginPx}px` };
       case 'bottom-left':
-        return 'bottom-4 left-4';
+        return { bottom: `${previewMarginPx}px`, left: `${previewMarginPx}px` };
       case 'bottom-center':
-        return 'bottom-4 left-1/2 -translate-x-1/2';
+        return { bottom: `${previewMarginPx}px`, left: '50%', transform: 'translateX(-50%)' };
       case 'bottom-right':
-        return 'bottom-4 right-4';
+        return { bottom: `${previewMarginPx}px`, right: `${previewMarginPx}px` };
     }
   };
 
@@ -679,14 +686,16 @@ export function AddPageNumbersWorkspace() {
                     {/* OVERLAY BADGE NOMOR HALAMAN */}
                     {activePageInfo.isNumbered ? (
                       <div
-                        className={`absolute ${getOverlayPositionClasses(position)} pointer-events-none transition-all duration-200`}
+                        style={getOverlayPositionStyle(position)}
+                        className="absolute pointer-events-none transition-all duration-150"
                       >
                         <div
                           style={{
                             color: colorHex,
-                            fontSize: `${Math.max(10, Math.min(18, Math.round(fontSize * 1.05)))}px`,
+                            fontFamily: previewFontFamilyCss,
+                            fontSize: `${previewFontSizePx}px`,
                           }}
-                          className={`px-2 py-0.5 rounded-md bg-white/95 border border-purple-400/80 shadow-md backdrop-blur-xs ring-2 ring-purple-500/20 text-center ${previewFontFamilyClass} ${previewFontWeightClass} ${previewFontStyleClass}`}
+                          className={`px-2 py-0.5 rounded-md bg-white/95 border border-purple-400/80 shadow-md backdrop-blur-xs ring-2 ring-purple-500/20 text-center whitespace-nowrap ${previewFontWeightClass} ${previewFontStyleClass}`}
                         >
                           {activePageInfo.previewText}
                         </div>

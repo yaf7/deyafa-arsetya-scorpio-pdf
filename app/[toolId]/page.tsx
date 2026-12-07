@@ -43,7 +43,8 @@ export function generateStaticParams() {
       tool.id !== 'rotate-pdf' &&
       tool.id !== 'add-page-numbers' &&
       tool.id !== 'add-watermark' &&
-      tool.id !== 'crop-pdf'
+      tool.id !== 'crop-pdf' &&
+      tool.id !== 'edit-pdf'
   ).map((tool) => ({
     toolId: tool.id,
   }));

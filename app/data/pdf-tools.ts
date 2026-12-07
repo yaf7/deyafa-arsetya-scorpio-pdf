@@ -376,6 +376,7 @@ export const PDF_TOOLS: PdfTool[] = [
     accent: 'plum',
     badge: 'Baru',
     workflowSteps: ['Buka Dokumen', 'Anotasi & Sunting', 'Ekspor PDF Terbaru'],
+    isLive: true,
   },
   {
     id: 'pdf-forms',

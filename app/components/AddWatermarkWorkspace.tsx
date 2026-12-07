@@ -430,12 +430,12 @@ export function AddWatermarkWorkspace() {
   };
 
   // Resolusi CSS Font untuk Live Preview
-  const previewFontFamilyClass =
+  const previewFontFamilyCss =
     fontFamily === 'TimesRoman'
-      ? 'font-serif'
+      ? '"Times New Roman", Georgia, serif'
       : fontFamily === 'Courier'
-      ? 'font-mono'
-      : 'font-sans';
+      ? '"Courier New", Courier, monospace'
+      : 'Helvetica, Arial, sans-serif';
   const previewFontWeightClass = fontStyle === 'bold' ? 'font-bold' : 'font-normal';
   const previewFontStyleClass = fontStyle === 'italic' ? 'italic' : 'not-italic';
 
@@ -747,7 +747,7 @@ export function AddWatermarkWorkspace() {
                           >
                             <div
                               style={{
-                                transform: `rotate(-${rotation}deg)`,
+                                transform: `rotate(${-rotation}deg)`,
                                 opacity,
                                 color: colorHex,
                               }}
@@ -755,9 +755,10 @@ export function AddWatermarkWorkspace() {
                             >
                               {watermarkType === 'text' ? (
                                 <span
-                                  className={`block tracking-widest text-center whitespace-nowrap ${previewFontFamilyClass} ${previewFontWeightClass} ${previewFontStyleClass}`}
+                                  className={`block tracking-widest text-center whitespace-nowrap ${previewFontWeightClass} ${previewFontStyleClass}`}
                                   style={{
-                                    fontSize: `${Math.max(14, Math.min(38, Math.round(fontSize * 0.65)))}px`,
+                                    fontFamily: previewFontFamilyCss,
+                                    fontSize: `${Math.max(11, Math.round(fontSize * 0.62))}px`,
                                   }}
                                 >
                                   {text || 'WATERMARK'}
@@ -768,7 +769,7 @@ export function AddWatermarkWorkspace() {
                                   src={imagePreviewUrl}
                                   alt="Watermark Logo"
                                   style={{
-                                    width: `${Math.max(60, Math.min(240, Math.round(imageTargetWidthPt * 0.65)))}px`,
+                                    width: `${Math.max(48, Math.round(imageTargetWidthPt * 0.62))}px`,
                                   }}
                                   className="h-auto block pointer-events-none"
                                 />
@@ -786,7 +787,7 @@ export function AddWatermarkWorkspace() {
                               <div
                                 key={idx}
                                 style={{
-                                  transform: `rotate(-${rotation}deg)`,
+                                  transform: `rotate(${-rotation}deg)`,
                                   opacity,
                                   color: colorHex,
                                 }}
@@ -794,9 +795,10 @@ export function AddWatermarkWorkspace() {
                               >
                                 {watermarkType === 'text' ? (
                                   <span
-                                    className={`block tracking-widest text-center whitespace-nowrap ${previewFontFamilyClass} ${previewFontWeightClass} ${previewFontStyleClass}`}
+                                    className={`block tracking-widest text-center whitespace-nowrap ${previewFontWeightClass} ${previewFontStyleClass}`}
                                     style={{
-                                      fontSize: `${Math.max(10, Math.min(22, Math.round(fontSize * 0.4)))}px`,
+                                      fontFamily: previewFontFamilyCss,
+                                      fontSize: `${Math.max(9, Math.round(fontSize * 0.38))}px`,
                                     }}
                                   >
                                     {text || 'WATERMARK'}
@@ -807,7 +809,7 @@ export function AddWatermarkWorkspace() {
                                     src={imagePreviewUrl}
                                     alt="Watermark Logo"
                                     style={{
-                                      width: `${Math.max(40, Math.min(110, Math.round(imageTargetWidthPt * 0.35)))}px`,
+                                      width: `${Math.max(32, Math.round(imageTargetWidthPt * 0.36))}px`,
                                     }}
                                     className="h-auto block pointer-events-none"
                                   />
