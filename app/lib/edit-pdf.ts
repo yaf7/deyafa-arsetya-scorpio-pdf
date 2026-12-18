@@ -297,7 +297,7 @@ export async function fileToPngBytes(file: File): Promise<{
  * Mengonversi titik koordinat visual (origin kiri-bawah, dalam PDF points)
  * ke koordinat ruang fisik PDF dengan memperhitungkan CropBox dan rotasi halaman.
  */
-function visualPointToPdfPoint(
+export function visualPointToPdfPoint(
   box: { x: number; y: number; width: number; height: number },
   pageRotation: number,
   vx: number,

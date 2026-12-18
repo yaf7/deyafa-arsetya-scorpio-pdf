@@ -421,6 +421,7 @@ export const PDF_TOOLS: PdfTool[] = [
     description:
       'Bubuhkan tanda tangan elektronik secara cepat atau ajukan tanda tangan terverifikasi.',
     accent: 'cobalt',
+    isLive: true,
     workflowSteps: ['Unggah Kontrak', 'Tempatkan Tanda Tangan', 'Unduh PDF Bertanda Tangan'],
   },
   {
