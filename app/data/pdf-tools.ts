@@ -432,6 +432,7 @@ export const PDF_TOOLS: PdfTool[] = [
     description:
       'Tutup permanen teks, angka, dan elemen grafis rahasia sebelum dokumen dibagikan.',
     accent: 'cobalt',
+    isLive: true,
     workflowSteps: ['Unggah PDF', 'Tandai Bagian Sensitif', 'Terapkan Sensor Permanen'],
   },
   {

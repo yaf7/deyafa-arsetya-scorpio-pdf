@@ -48,7 +48,8 @@ export function generateStaticParams() {
       tool.id !== 'pdf-forms' &&
       tool.id !== 'unlock-pdf' &&
       tool.id !== 'protect-pdf' &&
-      tool.id !== 'sign-pdf'
+      tool.id !== 'sign-pdf' &&
+      tool.id !== 'redact-pdf'
   ).map((tool) => ({
     toolId: tool.id,
   }));
