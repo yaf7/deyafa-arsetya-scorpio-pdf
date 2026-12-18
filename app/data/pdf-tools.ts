@@ -410,6 +410,7 @@ export const PDF_TOOLS: PdfTool[] = [
     description:
       'Enkripsi file PDF sensitif dengan kata sandi kuat serta kontrol izin akses dokumen.',
     accent: 'cobalt',
+    isLive: true,
     workflowSteps: ['Unggah PDF', 'Atur Kata Sandi Kuat', 'Unduh PDF Terenkripsi'],
   },
   {
