@@ -387,6 +387,7 @@ export const PDF_TOOLS: PdfTool[] = [
       'Buat kolom isian formulir interaktif atau lengkapi formulir PDF yang sudah ada dengan lancar.',
     accent: 'plum',
     workflowSteps: ['Muat Formulir PDF', 'Isi atau Tambah Kolom', 'Simpan Formulir'],
+    isLive: true,
   },
 
   // KEAMANAN PDF
