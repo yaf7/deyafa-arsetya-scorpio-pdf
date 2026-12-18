@@ -400,6 +400,7 @@ export const PDF_TOOLS: PdfTool[] = [
       'Hapus pembatasan kata sandi pada PDF resmi agar dokumen dapat dicetak dan disunting bebas.',
     accent: 'cobalt',
     workflowSteps: ['Unggah PDF Terkunci', 'Verifikasi Izin', 'Simpan PDF Terbuka'],
+    isLive: true,
   },
   {
     id: 'protect-pdf',
