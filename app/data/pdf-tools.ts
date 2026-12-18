@@ -443,6 +443,7 @@ export const PDF_TOOLS: PdfTool[] = [
     description:
       'Sandangkan dua versi dokumen sekaligus dan soroti setiap perbedaan teks maupun visual.',
     accent: 'cobalt',
+    isLive: true,
     workflowSteps: ['Unggah Asli & Revisi', 'Analisis Perbedaan', 'Periksa Perubahan'],
   },
 
